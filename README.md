@@ -168,14 +168,3 @@ MIT — see [LICENSE](LICENSE).
 
 Not affiliated with, endorsed by, or connected to Spotify AB. "Spotify" is a trademark
 of Spotify AB.
-
-
-## Support my work
-
-If you find my work on this fork useful, you can support my work with Bitcoin. This contribution goes to me, not the upstream project.
-
-![Bitcoin donation QR code](assets/bitcoin-support.png)
-
-Bitcoin address: `bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs`
-
-[Donate with a Bitcoin wallet](bitcoin:bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs)
