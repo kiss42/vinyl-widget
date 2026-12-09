@@ -43,8 +43,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.isFloatingPanel = true
         panel.backgroundColor = .clear
         panel.isOpaque = false
-        panel.hasShadow = false            // the cards draw their own shadows
-        panel.isMovableByWindowBackground = true
+        panel.hasShadow = false
+        panel.isMovableByWindowBackground = !settings.lockPosition
         panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenAuxiliary]
         panel.delegate = self
@@ -62,13 +62,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func applySettings() {
         applyLevel()
+        panel.isMovableByWindowBackground = !settings.lockPosition
         let new = settings.widgetSize
         if panel.frame.size != new {
             // grow downward from the current top-left corner
             let top = panel.frame.maxY
-            panel.setContentSize(new)
-            panel.setFrameOrigin(NSPoint(x: panel.frame.origin.x, y: top - new.height))
-            panel.contentView?.frame = NSRect(origin: .zero, size: new)
+            panel.setFrame(NSRect(x: panel.frame.origin.x, y: top - new.height,
+                                  width: new.width, height: new.height),
+                           display: true, animate: false)
             saveOrigin()
         }
         panel.orderFrontRegardless()
@@ -138,6 +139,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: "Customize…", action: #selector(openSettings), keyEquivalent: ","))
         menu.addItem(NSMenuItem(title: "Sit on Wallpaper", action: #selector(togglePinned), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "Lock Position", action: #selector(togglePositionLock), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "Compact Mode", action: #selector(toggleCompact), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: "Show / Hide Widget", action: #selector(toggleWidget), keyEquivalent: "w"))
         menu.addItem(NSMenuItem(title: "Reset Position", action: #selector(resetPosition), keyEquivalent: ""))
         menu.addItem(.separator())
@@ -149,6 +152,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc private func togglePinned() { settings.pinnedToDesktop.toggle() }
+
+    @objc private func togglePositionLock() { settings.lockPosition.toggle() }
+
+    @objc private func toggleCompact() { settings.compactMode.toggle() }
 
     @objc private func toggleWidget() {
         if panel.isVisible { panel.orderOut(nil) } else { panel.orderFrontRegardless() }
@@ -167,6 +174,10 @@ extension AppDelegate: NSMenuDelegate {
     func menuWillOpen(_ menu: NSMenu) {
         menu.items.first(where: { $0.title == "Sit on Wallpaper" })?.state =
             settings.pinnedToDesktop ? .on : .off
+        menu.items.first(where: { $0.title == "Lock Position" })?.state =
+            settings.lockPosition ? .on : .off
+        menu.items.first(where: { $0.title == "Compact Mode" })?.state =
+            settings.compactMode ? .on : .off
     }
 }
 
