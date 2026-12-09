@@ -178,6 +178,9 @@ struct WidgetView: View {
             Button(settings.compactMode ? "Show Turntable" : "Compact Mode") {
                 settings.compactMode.toggle()
             }
+            Button(settings.lockPosition ? "Unlock Position" : "Lock Position") {
+                settings.lockPosition.toggle()
+            }
             Button("Open Spotify") { spotify.activateSpotify() }
             Divider()
             Button("Quit Vinyl Widget") { NSApp.terminate(nil) }

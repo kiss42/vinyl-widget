@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.backgroundColor = .clear
         panel.isOpaque = false
         panel.hasShadow = false
-        panel.isMovableByWindowBackground = true
+        panel.isMovableByWindowBackground = !settings.lockPosition
         panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenAuxiliary]
         panel.delegate = self
@@ -62,6 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func applySettings() {
         applyLevel()
+        panel.isMovableByWindowBackground = !settings.lockPosition
         let new = settings.widgetSize
         if panel.frame.size != new {
             // grow downward from the current top-left corner
@@ -138,6 +139,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: "Customize…", action: #selector(openSettings), keyEquivalent: ","))
         menu.addItem(NSMenuItem(title: "Sit on Wallpaper", action: #selector(togglePinned), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "Lock Position", action: #selector(togglePositionLock), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: "Compact Mode", action: #selector(toggleCompact), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: "Show / Hide Widget", action: #selector(toggleWidget), keyEquivalent: "w"))
         menu.addItem(NSMenuItem(title: "Reset Position", action: #selector(resetPosition), keyEquivalent: ""))
@@ -150,6 +152,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc private func togglePinned() { settings.pinnedToDesktop.toggle() }
+
+    @objc private func togglePositionLock() { settings.lockPosition.toggle() }
 
     @objc private func toggleCompact() { settings.compactMode.toggle() }
 
@@ -170,6 +174,8 @@ extension AppDelegate: NSMenuDelegate {
     func menuWillOpen(_ menu: NSMenu) {
         menu.items.first(where: { $0.title == "Sit on Wallpaper" })?.state =
             settings.pinnedToDesktop ? .on : .off
+        menu.items.first(where: { $0.title == "Lock Position" })?.state =
+            settings.lockPosition ? .on : .off
         menu.items.first(where: { $0.title == "Compact Mode" })?.state =
             settings.compactMode ? .on : .off
     }

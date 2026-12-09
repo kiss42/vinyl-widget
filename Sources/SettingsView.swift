@@ -106,6 +106,7 @@ struct SettingsView: View {
                             .foregroundStyle(.secondary)
                             .padding(.leading, 20)
 
+                        Toggle("Lock widget position", isOn: $settings.lockPosition)
                         Toggle("Spin the record while playing", isOn: $settings.spinRecord)
                         Toggle("Show the tonearm", isOn: $settings.showTonearm)
                         Toggle("Show the control panel", isOn: $settings.showPanel)

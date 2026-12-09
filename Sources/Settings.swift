@@ -9,6 +9,7 @@ final class Settings: ObservableObject {
         didSet { if !loading { defaults.set(scale, forKey: Key.scale) } }
     }
     @Published var pinnedToDesktop: Bool { didSet { persist() } }
+    @Published var lockPosition: Bool { didSet { persist() } }
     @Published var spinRecord: Bool { didSet { persist() } }
     @Published var showTonearm: Bool { didSet { persist() } }
     @Published var showPanel: Bool { didSet { persist() } }
@@ -19,6 +20,7 @@ final class Settings: ObservableObject {
         static let theme = "theme"
         static let scale = "scale"
         static let pinned = "pinnedToDesktop"
+        static let lockPosition = "lockPosition"
         static let spin = "spinRecord"
         static let arm = "showTonearm"
         static let panel = "showPanel"
@@ -37,6 +39,7 @@ final class Settings: ObservableObject {
         defaults.register(defaults: [
             Key.scale: 1.0,
             Key.pinned: false,     // visible immediately on first run; opt in to wallpaper mode
+            Key.lockPosition: false,
             Key.spin: true,
             Key.arm: true,
             Key.panel: true,
@@ -55,6 +58,7 @@ final class Settings: ObservableObject {
         }
         scale = defaults.double(forKey: Key.scale)
         pinnedToDesktop = defaults.bool(forKey: Key.pinned)
+        lockPosition = defaults.bool(forKey: Key.lockPosition)
         spinRecord = defaults.bool(forKey: Key.spin)
         showTonearm = defaults.bool(forKey: Key.arm)
         showPanel = defaults.bool(forKey: Key.panel)
@@ -69,6 +73,7 @@ final class Settings: ObservableObject {
         if let data = try? JSONEncoder().encode(theme) { defaults.set(data, forKey: Key.theme) }
         defaults.set(scale, forKey: Key.scale)
         defaults.set(pinnedToDesktop, forKey: Key.pinned)
+        defaults.set(lockPosition, forKey: Key.lockPosition)
         defaults.set(spinRecord, forKey: Key.spin)
         defaults.set(showTonearm, forKey: Key.arm)
         defaults.set(showPanel, forKey: Key.panel)

@@ -67,6 +67,7 @@ the slider button in its corner).
 * **Size** — 70% to 160%.
 * **Sit on the wallpaper** — the widget drops behind all your windows and lives on the
   desktop. Turn it off and it floats on top instead.
+* **Lock position** — prevent accidental dragging; toggle it in Customize, the menu bar, or the widget’s context menu.
 * **Spin, tonearm, control panel** — turn any of them off. Panel off leaves just the
   record.
 * **Compact mode** — show only the playback controls. Use the button at the top right
